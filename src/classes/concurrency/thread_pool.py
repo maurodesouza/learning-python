@@ -4,6 +4,7 @@ Creating a thread per task is wasteful. `ThreadPoolExecutor` keeps a few
 worker threads and hands you `Future`s: objects that will hold the result.
 """
 
+import threading
 import time
 from concurrent.futures import Future, ThreadPoolExecutor, as_completed, wait
 
@@ -69,7 +70,8 @@ def run() -> None:
     with ThreadPoolExecutor(max_workers=2) as pool:
         futures = [pool.submit(download, url) for url in urls[:3]]
         for future in futures:
-            # Runs when the future finishes (in the worker thread).
+            # Runs when the future finishes (in the worker thread),
+            # or immediately in the calling thread if it already finished.
             future.add_done_callback(lambda f: collected.append(f.result()))
         done, not_done = wait(futures)  # wait for all (or FIRST_COMPLETED...)
     assert len(done) == 3 and not not_done
@@ -78,9 +80,13 @@ def run() -> None:
     print("Executing: Cancelling pending work\n")
 
     with ThreadPoolExecutor(max_workers=1) as pool:
-        running = pool.submit(time.sleep, 0.05)
+        # The only worker is kept busy until `gate` is set, so `queued` cannot start.
+        gate = threading.Event()
+        running = pool.submit(gate.wait)
         queued = pool.submit(download, "never")
         # Only futures that have not started yet can be cancelled.
-        assert queued.cancel()
+        cancelled = queued.cancel()
+        assert cancelled
         assert queued.cancelled()
+        gate.set()
     assert running.done() and not running.cancelled()

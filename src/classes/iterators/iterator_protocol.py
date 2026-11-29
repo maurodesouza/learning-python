@@ -75,9 +75,9 @@ def run() -> None:
 
     # iter() asks the iterable for an iterator.
     iterator = iter(numbers)
-    assert next(iterator) == 10
-    assert next(iterator) == 20
-    assert next(iterator) == 30
+    # Keep side effects out of `assert`: `python3 -O` removes asserts entirely.
+    first, second, third = next(iterator), next(iterator), next(iterator)
+    assert (first, second, third) == (10, 20, 30)
 
     # When it's exhausted, next() raises StopIteration...
     try:

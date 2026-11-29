@@ -14,7 +14,7 @@ def count_up_to(limit: int, results: list[int]) -> None:
     total = 0
     for number in range(limit):
         total += number
-    results.append(total)  # list.append is atomic, safe without a lock
+    results.append(total)  # in CPython a single list.append is thread-safe (an implementation detail, not a language guarantee)
 
 
 def fake_io(seconds: float) -> None:

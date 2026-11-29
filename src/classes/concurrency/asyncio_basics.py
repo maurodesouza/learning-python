@@ -25,7 +25,8 @@ async def main() -> None:
     # Calling an async function does NOT run it: it returns a coroutine object.
     coroutine = fetch("a", 0)
     assert asyncio.iscoroutine(coroutine)
-    assert await coroutine == "a done"  # await runs it and gives the result
+    result = await coroutine  # await runs it and gives the result
+    assert result == "a done"
 
     print("Executing: Awaiting in sequence\n")
 

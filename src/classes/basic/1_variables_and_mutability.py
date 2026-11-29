@@ -8,7 +8,7 @@ depends on the object's type (mutable or immutable), not on the name.
 from typing import Final
 
 # Constants are a naming convention: UPPER_CASE says "please do not rebind me".
-# Python does not stop you, but linters and type checkers do.
+# Python does not stop you; only `Final` (below) makes a type checker complain.
 MAX_USERS = 10
 
 # `Final` makes the intention explicit for type checkers (mypy, pyright).
@@ -67,8 +67,8 @@ def run() -> None:
     assert MAX_USERS == 10
     assert APP_NAME == "learning-python"
 
-    # Nothing prevents this at runtime, it is only a convention:
-    # MAX_USERS = 11  # works, but your type checker will complain about APP_NAME
+    # Nothing prevents rebinding them at module level, it is only a convention:
+    #     APP_NAME = "x"  # runs fine, but a type checker reports it (Final)
 
     print("Executing: Deleting names\n")
 

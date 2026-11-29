@@ -103,7 +103,8 @@ async def main() -> None:
 
     task = asyncio.create_task(long_job())
     await asyncio.sleep(0)  # let it start and reach its await
-    assert task.cancel()     # requests cancellation: CancelledError is raised inside the task
+    requested = task.cancel()  # requests cancellation: CancelledError is raised inside the task
+    assert requested
     try:
         await task
         raise AssertionError("unreachable")

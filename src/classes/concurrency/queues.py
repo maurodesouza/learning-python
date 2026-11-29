@@ -32,8 +32,8 @@ def run() -> None:
     q.put("first")
     q.put("second")
     assert q.qsize() == 2
-    assert q.get() == "first"   # first in, first out
-    assert q.get() == "second"
+    first, second = q.get(), q.get()
+    assert (first, second) == ("first", "second")  # first in, first out
     assert q.empty()
 
     # q.get()  # would block forever. Use a timeout or get_nowait():

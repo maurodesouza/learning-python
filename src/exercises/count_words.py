@@ -1,6 +1,5 @@
 """Count words exercise: count every word of a text file, most frequent first."""
 
-import string
 import sys
 from collections import Counter
 from pathlib import Path
@@ -8,11 +7,11 @@ from pathlib import Path
 # Resolved from this file, so it works from any working directory.
 TEXT_FILE = Path(__file__).resolve().parent.parent / "assets" / "random-text.txt"
 
-PUNCTUATION = str.maketrans("", "", string.punctuation)
-
 
 def normalize(word: str) -> str:
-    return word.lower().translate(PUNCTUATION)
+    # Keep letters and digits only: string.punctuation is ASCII-only and would
+    # leave symbols like the em dash "—" behind.
+    return "".join(char for char in word.lower() if char.isalnum())
 
 
 def count_words(lines) -> Counter[str]:

@@ -44,7 +44,7 @@ def first[T](items: list[T]) -> T:
     return items[0]
 
 
-# Bounded type parameter: T must be a str or a subclass of it.
+# Bounded type parameter: S must be a str or a subclass of it.
 def shout[S: str](text: S) -> S:
     return text
 

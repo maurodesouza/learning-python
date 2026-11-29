@@ -69,9 +69,11 @@ def run() -> None:
     print("Executing: acquire / release by hand\n")
 
     lock = threading.Lock()
-    assert lock.acquire()          # blocks until acquired, returns True
+    acquired = lock.acquire()      # blocks until acquired, returns True
+    assert acquired
     assert lock.locked()
-    assert not lock.acquire(blocking=False)  # already held: a 2nd acquire would deadlock
+    acquired_again = lock.acquire(blocking=False)  # already held: a blocking 2nd acquire would deadlock
+    assert not acquired_again
     lock.release()
     assert not lock.locked()
 

@@ -9,6 +9,7 @@ import math
 import sys
 from collections import Counter as Tally
 from os import path as os_path
+from pathlib import Path
 
 import modules
 import modules.fruit.apple
@@ -29,7 +30,7 @@ def run() -> None:
 
     # `as` renames what was imported (handy for long or clashing names).
     assert Tally("aab")["a"] == 2
-    assert os_path.join("a", "b") == "a/b"
+    assert os_path.join("a", "b") == "a" + os_path.sep + "b"
 
     # `from x import *` imports what `__all__` lists. It's discouraged in real code
     # because you can't tell where a name came from, so it's only shown here:
@@ -41,7 +42,7 @@ def run() -> None:
     # A module is a regular object with attributes.
     assert type(math).__name__ == "module"
     assert modules.fruit.apple.__name__ == "modules.fruit.apple"
-    assert modules.fruit.apple.__file__.endswith("modules/fruit/apple.py")
+    assert Path(modules.fruit.apple.__file__).parts[-3:] == ("modules", "fruit", "apple.py")
 
     # Modules are imported only ONCE per process and cached in `sys.modules`.
     assert sys.modules["modules"] is modules

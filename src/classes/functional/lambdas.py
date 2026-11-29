@@ -114,7 +114,7 @@ def run() -> None:
 
     people = [("Ana", 31), ("Bruno", 25), ("Carla", 31)]
 
-    # Sort by age, then by name descending, using a tuple as the key.
+    # Sort by age, then by name (ascending), using a tuple as the key.
     by_age = sorted(people, key=lambda p: (p[1], p[0]))
     assert by_age == [("Bruno", 25), ("Ana", 31), ("Carla", 31)]
 

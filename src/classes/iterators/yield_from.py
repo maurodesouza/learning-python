@@ -4,6 +4,7 @@
 it produces is yielded by the outer generator. It's the glue for pipelines.
 """
 
+import io
 from collections.abc import Generator, Iterable, Iterator
 
 
@@ -56,7 +57,8 @@ def delegator() -> Generator[str, str, None]:
 # Pipeline stages: each one takes an iterator and returns another.
 
 def read_lines(text: str) -> Iterator[str]:
-    yield from text.splitlines()
+    # io.StringIO iterates line by line lazily (splitlines() would build a full list).
+    yield from io.StringIO(text)
 
 
 def strip(lines: Iterable[str]) -> Iterator[str]:

@@ -109,7 +109,7 @@ def run() -> None:
     assert Vector(1, 2) == Vector(1, 2)
     assert Vector(1, 2) is not Vector(1, 2)  # equal, but different objects
     assert Vector(1, 2) != Vector(2, 1)      # != uses the opposite of __eq__ automatically
-    assert Vector(1, 2) != "Vector(1, 2)"    # NotImplemented on both sides -> identity -> False
+    assert Vector(1, 2) != "Vector(1, 2)"    # NotImplemented on both sides -> falls back to identity (`is not`) -> True
 
     # Hashable objects work as dict keys and set items; equal ones collapse.
     points = {Vector(1, 2), Vector(1, 2), Vector(3, 4)}
