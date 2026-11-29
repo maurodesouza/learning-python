@@ -11,6 +11,8 @@ module path as a string and `importlib.import_module` loads it.
 
 import importlib
 
+from exercises import index as exercises
+
 CURRENT_CLASS: int = 40
 
 CLASSES: dict[int, str] = {
@@ -65,7 +67,7 @@ def main() -> None:
     module_path = CLASSES.get(CURRENT_CLASS)
 
     if module_path is None:
-        print("Ahhh ,,, Hellow!??")
+        exercises.run()
         return
 
     importlib.import_module(module_path).run()
