@@ -11,7 +11,7 @@ module path as a string and `importlib.import_module` loads it.
 
 import importlib
 
-CURRENT_CLASS: int = 38
+CURRENT_CLASS: int = 39
 
 CLASSES: dict[int, str] = {
     1: "classes.basic.1_variables_and_mutability",
@@ -56,6 +56,7 @@ CLASSES: dict[int, str] = {
     36: "classes.concurrency.sync_primitives",
     37: "classes.concurrency.thread_pool",
     38: "classes.concurrency.multiprocessing_lesson",
+    39: "classes.concurrency.asyncio_basics",
 }
 
 
