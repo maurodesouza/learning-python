@@ -11,6 +11,7 @@ Everything targets **Python 3.14** and uses the **standard library only**.
 
 Lessons prove what they say with plain `assert` statements instead of prints, so
 if the program runs without an `AssertionError`, every claim in the file is true.
+(So don't run them with `python3 -O`: it strips every `assert`.)
 
 This README is a **quick recap** of the lessons. Read it when you forget how
 something works, then jump into the lesson file for the full example.
@@ -704,7 +705,7 @@ def first[T](items: list[T]) -> T | None:   # PEP 695 generic function
 class Box[T]:                                # generic class
     def __init__(self, value: T): self.value = value
 
-type Json = dict[str, "Json"] | list["Json"] | str | int | None   # type alias
+type Json = dict[str, Json] | list[Json] | str | int | None   # type alias
 
 class Movie(TypedDict):
     title: str
@@ -1038,8 +1039,8 @@ one `Positive()` validator can be reused for many fields.
 > Lesson file: [`src/classes/data_model/protocols.py`](src/classes/data_model/protocols.py)
 
 **Duck typing**: what matters is what an object can *do*. `typing.Protocol`
-writes that down for type checkers (structural typing, like a Rust trait
-that is implemented implicitly).
+writes that down for type checkers (structural typing: like Go interfaces; unlike Rust
+traits, no explicit `impl` is needed).
 
 ```python
 from typing import Protocol, runtime_checkable
