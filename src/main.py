@@ -1,0 +1,31 @@
+"""Entry point: runs one lesson ("class") at a time.
+
+Change `CURRENT_CLASS` to the number of the lesson you want to run, then:
+
+    python3 src/main.py
+
+Lesson files start with a number (`1_variables_and_mutability.py`), which is
+not a valid name for an `import` statement, so the registry keeps the dotted
+module path as a string and `importlib.import_module` loads it.
+"""
+
+import importlib
+
+CURRENT_CLASS: int = 0
+
+CLASSES: dict[int, str] = {
+}
+
+
+def main() -> None:
+    module_path = CLASSES.get(CURRENT_CLASS)
+
+    if module_path is None:
+        print("Ahhh ,,, Hellow!??")
+        return
+
+    importlib.import_module(module_path).run()
+
+
+if __name__ == "__main__":
+    main()
