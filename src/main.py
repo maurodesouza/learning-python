@@ -11,7 +11,7 @@ module path as a string and `importlib.import_module` loads it.
 
 import importlib
 
-CURRENT_CLASS: int = 28
+CURRENT_CLASS: int = 29
 
 CLASSES: dict[int, str] = {
     1: "classes.basic.1_variables_and_mutability",
@@ -44,6 +44,8 @@ CLASSES: dict[int, str] = {
     26: "classes.iterators.generators",
     27: "classes.iterators.yield_from",
     28: "classes.iterators.itertools_lesson",
+
+    29: "classes.data_model.dunder_methods",
 }
 
 
