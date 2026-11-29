@@ -69,6 +69,15 @@ class TestCountWords(unittest.TestCase):
 
         self.assertGreater(counter.total(), 0)
 
+from exercises import guess_the_number  # noqa: E402
+
+
+class TestGuessTheNumber(unittest.TestCase):
+    def test_check_guess(self) -> None:
+        self.assertEqual(guess_the_number.check_guess(50, 50), "correct")
+        self.assertEqual(guess_the_number.check_guess(70, 50), "lower")
+        self.assertEqual(guess_the_number.check_guess(10, 50), "higher")
+
 
 if __name__ == "__main__":
     unittest.main()
