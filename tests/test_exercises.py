@@ -47,6 +47,14 @@ class TestPrimeNumbers(unittest.TestCase):
             with self.subTest(solution=solution.__name__):
                 self.assertEqual(solution(1000), expected)
 
+from exercises import catch_typed_words  # noqa: E402
+
+
+class TestCatchTypedWords(unittest.TestCase):
+    def test_split_words(self) -> None:
+        self.assertEqual(catch_typed_words.split_words("  one two\tthree  "), ["one", "two", "three"])
+        self.assertEqual(catch_typed_words.split_words(""), [])
+
 
 if __name__ == "__main__":
     unittest.main()
