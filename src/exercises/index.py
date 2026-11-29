@@ -6,12 +6,13 @@ Pick the exercise with `CURRENT_EXERCISE`.
 
 import importlib
 
-CURRENT_EXERCISE: str = "catch typed words"
+CURRENT_EXERCISE: str = "count words"
 
 EXERCISES: dict[str, str] = {
     "factorial": "exercises.factorial",
     "prime numbers": "exercises.prime_numbers",
     "catch typed words": "exercises.catch_typed_words",
+    "count words": "exercises.count_words",
 }
 
 

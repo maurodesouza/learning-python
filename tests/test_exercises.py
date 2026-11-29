@@ -55,6 +55,20 @@ class TestCatchTypedWords(unittest.TestCase):
         self.assertEqual(catch_typed_words.split_words("  one two\tthree  "), ["one", "two", "three"])
         self.assertEqual(catch_typed_words.split_words(""), [])
 
+from exercises import count_words  # noqa: E402
+
+
+class TestCountWords(unittest.TestCase):
+    def test_counts_ignore_case_and_punctuation(self) -> None:
+        counter = count_words.count_words(["Hello, world!", "hello WORLD again -"])
+        self.assertEqual(counter, {"hello": 2, "world": 2, "again": 1})
+
+    def test_asset_file_is_readable(self) -> None:
+        with count_words.TEXT_FILE.open(encoding="utf-8") as file:
+            counter = count_words.count_words(file)
+
+        self.assertGreater(counter.total(), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
