@@ -21,6 +21,32 @@ class TestFactorial(unittest.TestCase):
                 with self.subTest(solution=solution.__name__, n=n):
                     self.assertEqual(solution(n), math.factorial(n))
 
+from exercises import prime_numbers  # noqa: E402
+
+
+class TestPrimeNumbers(unittest.TestCase):
+    def test_primes_until_30(self) -> None:
+        expected = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+
+        for solution in prime_numbers.SOLUTIONS:
+            with self.subTest(solution=solution.__name__):
+                self.assertEqual(solution(30), expected)
+
+    def test_small_limits(self) -> None:
+        for solution in prime_numbers.SOLUTIONS:
+            with self.subTest(solution=solution.__name__):
+                self.assertEqual(solution(1), [])
+                self.assertEqual(solution(2), [2])
+                self.assertEqual(solution(3), [2, 3])
+
+    def test_solutions_agree_up_to_1000(self) -> None:
+        expected = prime_numbers.sieve_of_eratosthenes(1000)
+        self.assertEqual(len(expected), 168)
+
+        for solution in prime_numbers.SOLUTIONS:
+            with self.subTest(solution=solution.__name__):
+                self.assertEqual(solution(1000), expected)
+
 
 if __name__ == "__main__":
     unittest.main()

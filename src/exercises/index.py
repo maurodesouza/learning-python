@@ -6,10 +6,11 @@ Pick the exercise with `CURRENT_EXERCISE`.
 
 import importlib
 
-CURRENT_EXERCISE: str = "factorial"
+CURRENT_EXERCISE: str = "prime numbers"
 
 EXERCISES: dict[str, str] = {
     "factorial": "exercises.factorial",
+    "prime numbers": "exercises.prime_numbers",
 }
 
 
